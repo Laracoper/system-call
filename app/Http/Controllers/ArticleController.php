@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Article;
 use App\Models\Hub;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -96,7 +97,7 @@ class ArticleController extends Controller
 
     public function edit(Article $article)
     {
-        if (auth()->id() !== $article->user_id) abort(403);
+        if (Auth::id() !== $article->user_id) abort(403);
 
         return Inertia::render('Articles/Edit', [
             'article' => $article->load('hubs:id'),
@@ -106,7 +107,7 @@ class ArticleController extends Controller
 
     public function update(Request $request, Article $article)
     {
-        if (auth()->id() !== $article->user_id) abort(403);
+        if (Auth::id() !== $article->user_id) abort(403);
 
         $validated = $request->validate([
             'title' => 'required|string|max:255',
@@ -134,7 +135,7 @@ class ArticleController extends Controller
 
     public function destroy(Article $article)
     {
-        if (auth()->id() !== $article->user_id) abort(403);
+        if (Auth::id() !== $article->user_id) abort(403);
 
         if ($article->cover_image) Storage::disk('public')->delete($article->cover_image);
         $article->delete();

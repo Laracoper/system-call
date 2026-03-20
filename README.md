@@ -1,4 +1,8 @@
 # ⚡️ SYSTEM CALL | High-Performance Content Engine
+![Main Screen](screenshots/1.png)
+![Main Screen](screenshots/2.png)
+![Main Screen](screenshots/3.png)
+![Main Screen](screenshots/4.png)
 
 **System Call** — это футуристичная социально-технологическая платформа (Content Hub), построенная по архитектуре **Monolith-Ready SPA**. Проект демонстрирует глубокую интеграцию Laravel 12 и Vue 3, фокусируясь на оптимизации производительности через многоуровневое кэширование и агрессивный "Dark Tech" дизайн.
 
