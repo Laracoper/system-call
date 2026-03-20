@@ -48,7 +48,7 @@
 
 ```bash
 # 1. Клонирование репозитория
-git clone https://github.com && cd system-call
+git clone https://github.com/Laracoper/system-call.git && cd system-call
 
 # 2. Инициализация контейнеров (App, MySQL, Redis, Meilisearch)
 ./vendor/bin/sail up -d
